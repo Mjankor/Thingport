@@ -28,8 +28,8 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  # Typecheck, lint, tests and a production build, natively. The image build skips the Dockerfile's test
-  # stage, so this is the only place the frontend tests run.
+  # Typecheck, lint, tests and a production build, natively. The Dockerfile has no test stage, so this is
+  # the only place the frontend tests run.
   verify:
     # Not on main, whose pull requests ran this, nor for a main -> develop back-merge, which only brings those and the
     # release commits.

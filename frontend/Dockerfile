@@ -6,11 +6,8 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --no-audit --no-fund
 
-FROM dependencies AS test
-COPY . .
-RUN npm run verify
-CMD ["npm", "run", "verify"]
-
+# No test stage: the classic builder runs every stage before the one it builds, and the tests read
+# ../providers, which isn't in this build context. The tests run natively in frontend-image.yml's verify job.
 FROM dependencies AS build
 # Set by build-image.yml to the commit that triggered this image's build. Vite inlines any
 # VITE_-prefixed env var into the bundle at build time, so the running app can report its own

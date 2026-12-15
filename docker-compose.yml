@@ -1,3 +1,7 @@
+# Builds the images from this checkout. A fixed project name, so `docker compose` over SSH and a Container Manager
+# project named thingport (Synology) manage the same containers, whatever this folder is called.
+name: thingport
+
 services:
   db:
     image: postgres:16-alpine
@@ -36,7 +40,8 @@ services:
       - FILE_STORAGE=/app/storage
       - DATABASE_URL=postgresql://${POSTGRES_USER:-thingport}:${POSTGRES_PASSWORD:-thingport}@db:5432/${POSTGRES_DB:-thingport}?schema=public
       - CORS_ORIGINS=${CORS_ORIGINS:-}
-      - AUTH_SECRET=${AUTH_SECRET:-changeme-secret}
+      # Required: without it anyone could sign login tokens with a known value. .env.example says how.
+      - AUTH_SECRET=${AUTH_SECRET:?set AUTH_SECRET in .env to a random value (openssl rand -hex 32)}
       - AUTH_TOKEN_TTL=${AUTH_TOKEN_TTL:-43200}
       - SHUTDOWN_GRACE_MS=${SHUTDOWN_GRACE_MS:-8000}
       - UPLOAD_MAX_MB=${UPLOAD_MAX_MB:-512}

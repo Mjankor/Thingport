@@ -242,6 +242,24 @@ This builds the images locally rather than pulling from GHCR.
 
 </details>
 
+### Synology NAS
+
+Builds the images on the NAS from this repo. Needs DSM 7.2 or later with **Container Manager**, and SSH turned on
+(Control Panel → Terminal & SNMP) for the one-time setup.
+
+- Download this repo (Code → Download ZIP) and unzip it into a shared folder, e.g. `/volume1/docker/thingport`.
+- Over SSH, run the setup script once: `sh /volume1/docker/thingport/scripts/synology-setup.sh`. It creates the
+  `data/postgres` and `data/storage` folders (Synology's Docker won't create them itself) and writes `.env` with random
+  secrets, your user's `PUID`/`PGID`, and a free `WEB_PORT` from 8080 up (DSM itself uses 80 and 443). Running it
+  again is safe.
+- In Container Manager: **Project → Create**, name it `thingport`, set the path to that folder and choose the existing
+  `docker-compose.yml`. The first build takes a while, and wants about 2 GB of free memory for the frontend.
+- Open `http://<NAS address>:<WEB_PORT>` (the script prints it) and register straight away: the first account becomes
+  the admin.
+- Manage it in Container Manager from then on. Over SSH, `sudo docker compose …` in that folder reaches the same
+  containers, as the compose file names the project `thingport`.
+- To update, replace the files with a newer download (keep `.env` and `data/`) and build the project again.
+
 ### Consume folder
 
 To have Thingport import whatever you drop into a folder on the server, uncomment the consume volume in
